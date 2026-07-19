@@ -75,6 +75,8 @@ import PackageCalculus.Extensions.Virtual.Lifting.Retraction
 import PackageCalculus.Extensions.Virtual.Lifting.Soundness
 import PackageCalculus.Extensions.Virtual.Lifting.Completeness
 
+import PackageCalculus.Extensions.Lookup
+
 import PackageCalculus.Extensions.Singular
 
 import PackageCalculus.Composition.FeatureConcurrent.Types

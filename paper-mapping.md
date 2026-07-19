@@ -118,7 +118,23 @@ The paper's normalisation remark -- merging same-name entries per depender by in
 | Thm 5.1.3 Soundness                     | `concurrent_feature_soundness`                    | `Composition/FeatureConcurrent/Reduction/Soundness.lean`    |
 | Thm 5.1.4 Completeness                  | `concurrent_feature_completeness`                 | `Composition/FeatureConcurrent/Reduction/Completeness.lean` |
 
-### 5.2 Transpiling Packaging Languages
+### 5.2 Solving Reduced Instances
+
+The paper states restriction invariance: `out` is unchanged when the instance is restricted to the named sub-instance. The Lean carries the equivalent fibred form: `<ext>Lookup<Source>` consumes exactly the sub-instance's blocks and `<ext>Deps_lookup<Source>` proves it agrees with the monolithic encoding; the restriction form follows by filter algebra.
+
+| Paper                             | Lean                                                                              | File                                 |
+| --------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------ |
+| Thm 5.2.1 Version Formula Lookup  | edge-wise by definition (`vfReduce`)                                              | `Versions/Reduction/Definition.lean` |
+| Thm 5.2.2 Conflict Lookup         | `conflictDeps_lookupOrig`, `conflictDeps_synthetic_src`                           | `Extensions/Lookup.lean`             |
+| Thm 5.2.3 Concurrent Lookup       | `concurrentDeps_lookupGranular`, `concurrentDeps_lookupIntermediate`              | `Extensions/Lookup.lean`             |
+| Thm 5.2.4 Peer Lookup             | `peerDeps_lookupGranular`, `peerDeps_lookupIntermediate`                          | `Extensions/Lookup.lean`             |
+| Thm 5.2.5 Visibility Lookup       | `visDeps_lookupOccurrence`, `visDeps_lookupIntermediate`, `visDeps_agreement_src` | `Extensions/Lookup.lean`             |
+| Thm 5.2.6 Feature Lookup          | `featureDeps_lookupOrig`, `featureDeps_lookupFeatured`                            | `Extensions/Lookup.lean`             |
+| Thm 5.2.7 Package Formula Lookup  | paper only (needs an occurrence relation over the atom closure)                   | --                                   |
+| Thm 5.2.8 Variable Formula Lookup | paper only, as 5.2.7                                                              | --                                   |
+| Thm 5.2.9 Virtual Lookup          | `virtualDeps_lookupOrig`, `virtualDeps_lookupSelector`                            | `Extensions/Lookup.lean`             |
+
+### 5.3 Transpiling Packaging Languages
 
 Lifting is mechanised per extension under `Extensions/<Extension>/Lifting/` (and `Versions/Lifting/`): `Definition.lean` defines `lift`, `Retraction.lean` proves the round trip, and `Soundness.lean`/`Completeness.lean` carry core resolutions back to extension resolutions.
 
